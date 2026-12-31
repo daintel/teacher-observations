@@ -1,0 +1,782 @@
+{
+  "key": "classroom_observation",
+  "version": 1,
+  "status": "published",
+  "languages": [
+    "RU",
+    "KZ",
+    "EN"
+  ],
+  "title": {
+    "RU": "ФОРМА КОНТРОЛЬНОГО ПОСЕЩЕНИЯ УЧЕБНОГО ЗАНЯТИЯ",
+    "KZ": "ОҚУ САБАҒЫН БАҚЫЛАУ ПАРАҒЫ",
+    "EN": "CLASSROOM OBSERVATION FORM"
+  },
+  "ratingScale": [
+    {
+      "value": 0,
+      "label": {
+        "RU": "отсутствует",
+        "KZ": "жоқ",
+        "EN": "not demonstrated"
+      }
+    },
+    {
+      "value": 1,
+      "label": {
+        "RU": "реализовано частично",
+        "KZ": "ішінара жүзеге асырылған",
+        "EN": "partially demonstrated"
+      }
+    },
+    {
+      "value": 2,
+      "label": {
+        "RU": "реализовано в достаточной степени",
+        "KZ": "жеткілікті деңгейде жүзеге асырылған",
+        "EN": "demonstrated to an adequate extent"
+      }
+    },
+    {
+      "value": 3,
+      "label": {
+        "RU": "реализовано на высоком уровне",
+        "KZ": "жоғары деңгейде жүзеге асырылған",
+        "EN": "demonstrated at a high level"
+      }
+    }
+  ],
+  "sections": [
+    {
+      "code": "1",
+      "title": {
+        "RU": "Общая информация",
+        "KZ": "Жалпы ақпарат",
+        "EN": "General Information"
+      },
+      "fields": [
+        {
+          "code": "observedTeacherId",
+          "label": {
+            "RU": "Преподаватель",
+            "KZ": "Оқытушы",
+            "EN": "Instructor"
+          },
+          "type": "reference",
+          "required": true
+        },
+        {
+          "code": "observationDate",
+          "label": {
+            "RU": "Дата посещения",
+            "KZ": "Қатысу күні",
+            "EN": "Observation date"
+          },
+          "type": "date",
+          "required": true
+        },
+        {
+          "code": "discipline",
+          "label": {
+            "RU": "Дисциплина",
+            "KZ": "Пән",
+            "EN": "Course / discipline"
+          },
+          "type": "text",
+          "required": true
+        },
+        {
+          "code": "group",
+          "label": {
+            "RU": "Группа",
+            "KZ": "Топ",
+            "EN": "Group"
+          },
+          "type": "text",
+          "required": true
+        },
+        {
+          "code": "students",
+          "label": {
+            "RU": "Количество студентов по списку / присутствует",
+            "KZ": "Тізім бойынша студенттер саны / қатысқаны",
+            "EN": "Number of students enrolled / present"
+          },
+          "type": "attendance",
+          "required": true
+        },
+        {
+          "code": "lessonType",
+          "label": {
+            "RU": "Вид занятия",
+            "KZ": "Сабақ түрі",
+            "EN": "Type of lesson"
+          },
+          "type": "single",
+          "required": true,
+          "options": [
+            {
+              "code": "lecture",
+              "label": {
+                "RU": "Лекция",
+                "KZ": "Дәріс",
+                "EN": "Lecture"
+              }
+            },
+            {
+              "code": "practical",
+              "label": {
+                "RU": "Практическое",
+                "KZ": "Практикалық сабақ",
+                "EN": "Practical class"
+              }
+            },
+            {
+              "code": "laboratory",
+              "label": {
+                "RU": "Лабораторное",
+                "KZ": "Зертханалық сабақ",
+                "EN": "Laboratory class"
+              }
+            }
+          ]
+        },
+        {
+          "code": "room",
+          "label": {
+            "RU": "Аудитория / формат",
+            "KZ": "Аудитория / формат",
+            "EN": "Room / format"
+          },
+          "type": "text",
+          "required": true
+        },
+        {
+          "code": "lessonTime",
+          "label": {
+            "RU": "Время",
+            "KZ": "Уақыты",
+            "EN": "Time"
+          },
+          "type": "time_interval",
+          "required": true
+        },
+        {
+          "code": "lessonTopic",
+          "label": {
+            "RU": "Тема занятия",
+            "KZ": "Сабақ тақырыбы",
+            "EN": "Lesson topic"
+          },
+          "type": "text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "code": "2",
+      "title": {
+        "RU": "Цель контрольного посещения",
+        "KZ": "Бақылау қатысуының мақсаты",
+        "EN": "Purpose of the Observation"
+      },
+      "fields": [
+        {
+          "code": "purpose",
+          "label": {
+            "RU": "Основание / цель посещения",
+            "KZ": "Қатысудың негізі / мақсаты",
+            "EN": "Reason / purpose of the observation"
+          },
+          "type": "text",
+          "required": true
+        },
+        {
+          "code": "visitType",
+          "label": {
+            "RU": "Тип посещения",
+            "KZ": "Қатысу түрі",
+            "EN": "Observation type"
+          },
+          "type": "single",
+          "required": true,
+          "options": [
+            {
+              "code": "scheduled",
+              "label": {
+                "RU": "Плановый контроль",
+                "KZ": "Жоспарлы бақылау",
+                "EN": "Scheduled observation"
+              }
+            },
+            {
+              "code": "follow_up",
+              "label": {
+                "RU": "Повторный контроль",
+                "KZ": "Қайталама бақылау",
+                "EN": "Follow-up observation"
+              }
+            },
+            {
+              "code": "after_comments",
+              "label": {
+                "RU": "Контроль по итогам замечаний",
+                "KZ": "Ескертулер нәтижелері бойынша бақылау",
+                "EN": "Observation following previous comments"
+              }
+            },
+            {
+              "code": "other",
+              "label": {
+                "RU": "Иное",
+                "KZ": "Басқа",
+                "EN": "Other"
+              }
+            }
+          ],
+          "otherTextField": "visitTypeOther"
+        }
+      ]
+    },
+    {
+      "code": "3",
+      "title": {
+        "RU": "Планирование занятия и результаты обучения",
+        "KZ": "Сабақты жоспарлау және оқу нәтижелері",
+        "EN": "Lesson Planning and Learning Outcomes"
+      },
+      "fields": [
+        {
+          "code": "P1",
+          "label": {
+            "RU": "Тема и содержание занятия соответствуют рабочей программе / силлабусу.",
+            "KZ": "Сабақтың тақырыбы мен мазмұны жұмыс бағдарламасына / силлабусқа сәйкес келеді.",
+            "EN": "The topic and content of the lesson correspond to the course program / syllabus."
+          },
+          "type": "score",
+          "required": true,
+          "minimum": 0,
+          "maximum": 3
+        },
+        {
+          "code": "P2",
+          "label": {
+            "RU": "Цели и ожидаемые результаты занятия сформулированы, соответствуют содержанию занятия и доведены до студентов.",
+            "KZ": "Сабақтың мақсаттары мен күтілетін нәтижелері тұжырымдалған, сабақ мазмұнына сәйкес келеді және студенттерге жеткізілген.",
+            "EN": "The lesson objectives and expected learning outcomes are clearly formulated, align with the lesson content, and are communicated to students."
+          },
+          "type": "score",
+          "required": true,
+          "minimum": 0,
+          "maximum": 3
+        },
+        {
+          "code": "P3",
+          "label": {
+            "RU": "Структура и логика занятия обеспечивают достижение заявленных результатов обучения.",
+            "KZ": "Сабақтың құрылымы мен логикасы мәлімделген оқу нәтижелеріне қол жеткізуді қамтамасыз етеді.",
+            "EN": "The structure and flow of the lesson support the achievement of the stated learning outcomes."
+          },
+          "type": "score",
+          "required": true,
+          "minimum": 0,
+          "maximum": 3
+        },
+        {
+          "code": "P4",
+          "label": {
+            "RU": "Учебные материалы и ресурсы соответствуют содержанию и целям занятия, подготовлены и доступны обучающимся.",
+            "KZ": "Оқу материалдары мен ресурстар сабақтың мазмұны мен мақсаттарына сәйкес келеді, алдын ала дайындалған және білім алушылар үшін қолжетімді.",
+            "EN": "Learning materials and resources are aligned with the lesson content and objectives, are prepared in advance, and are accessible to students."
+          },
+          "type": "score",
+          "required": true,
+          "minimum": 0,
+          "maximum": 3
+        },
+        {
+          "code": "P5",
+          "label": {
+            "RU": "Задания и формы оценивания позволяют проверить достижение заявленных результатов обучения.",
+            "KZ": "Тапсырмалар мен бағалау нысандары мәлімделген оқу нәтижелеріне қол жеткізуді тексеруге мүмкіндік береді.",
+            "EN": "Tasks and assessment methods make it possible to verify the achievement of the stated learning outcomes."
+          },
+          "type": "score",
+          "required": true,
+          "minimum": 0,
+          "maximum": 3
+        }
+      ]
+    },
+    {
+      "code": "4",
+      "title": {
+        "RU": "Методы преподавания, организация учебной деятельности и управление занятием",
+        "KZ": "Оқыту әдістері, оқу қызметін ұйымдастыру және сабақты басқару",
+        "EN": "Teaching Methods, Organization of Learning Activities, and Lesson Management"
+      },
+      "fields": [
+        {
+          "code": "M1",
+          "label": {
+            "RU": "Доступность, логичность и последовательность представления учебного материала",
+            "KZ": "Оқу материалын ұсынудың түсініктілігі, қисындылығы және бірізділігі",
+            "EN": "Clarity, logic, and coherence in the presentation of learning material"
+          },
+          "type": "score",
+          "required": true,
+          "minimum": 0,
+          "maximum": 3
+        },
+        {
+          "code": "M2",
+          "label": {
+            "RU": "Применение методов и технологий обучения, соответствующих целям и содержанию занятия",
+            "KZ": "Сабақтың мақсаттары мен мазмұнына сәйкес келетін оқыту әдістері мен технологияларын қолдану",
+            "EN": "Use of teaching methods and technologies appropriate to the lesson objectives and content"
+          },
+          "type": "score",
+          "required": true,
+          "minimum": 0,
+          "maximum": 3
+        },
+        {
+          "code": "M3",
+          "label": {
+            "RU": "Связь теоретического материала с практическими задачами и профессиональным контекстом",
+            "KZ": "Теориялық материалдың практикалық тапсырмалармен және кәсіби контекспен байланысы",
+            "EN": "Connection of theoretical material with practical tasks and the professional context"
+          },
+          "type": "score",
+          "required": true,
+          "minimum": 0,
+          "maximum": 3
+        },
+        {
+          "code": "M4",
+          "label": {
+            "RU": "Учет уровня подготовленности и образовательных потребностей студентов",
+            "KZ": "Студенттердің дайындық деңгейі мен білім беру қажеттіліктерін ескеру",
+            "EN": "Consideration of students’ level of preparedness and educational needs"
+          },
+          "type": "score",
+          "required": true,
+          "minimum": 0,
+          "maximum": 3
+        },
+        {
+          "code": "M5",
+          "label": {
+            "RU": "Использование цифровых и образовательных технологий",
+            "KZ": "Цифрлық және білім беру технологияларын пайдалану",
+            "EN": "Use of digital and educational technologies"
+          },
+          "type": "score",
+          "required": true,
+          "minimum": 0,
+          "maximum": 3
+        },
+        {
+          "code": "M6",
+          "label": {
+            "RU": "Формирующее оценивание и предоставление конструктивной обратной связи",
+            "KZ": "Қалыптастырушы бағалау және сындарлы кері байланыс ұсыну",
+            "EN": "Formative assessment and provision of constructive feedback"
+          },
+          "type": "score",
+          "required": true,
+          "minimum": 0,
+          "maximum": 3
+        },
+        {
+          "code": "M7",
+          "label": {
+            "RU": "Эффективное управление занятием: время, темп, ресурсы и организация учебного пространства.",
+            "KZ": "Сабақты тиімді басқару: уақыт, қарқын, ресурстар және оқу кеңістігін ұйымдастыру.",
+            "EN": "Effective lesson management: time, pace, resources, and organization of the learning environment."
+          },
+          "type": "score",
+          "required": true,
+          "minimum": 0,
+          "maximum": 3
+        },
+        {
+          "code": "M8",
+          "label": {
+            "RU": "Рефлексия / подведение итогов занятия",
+            "KZ": "Рефлексия / сабақ қорытындысын шығару",
+            "EN": "Reflection / lesson summary"
+          },
+          "type": "score",
+          "required": true,
+          "minimum": 0,
+          "maximum": 3
+        }
+      ]
+    },
+    {
+      "code": "5",
+      "title": {
+        "RU": "Вовлеченность студентов и учебная активность",
+        "KZ": "Студенттердің қатысуы және оқу белсенділігі",
+        "EN": "Student Engagement and Learning Activity"
+      },
+      "fields": [
+        {
+          "code": "engagement",
+          "label": {
+            "RU": "5.1 Общий уровень вовлеченности",
+            "KZ": "5.1 Қатысудың жалпы деңгейі",
+            "EN": "5.1 Overall level of engagement"
+          },
+          "type": "single",
+          "required": true,
+          "options": [
+            {
+              "code": "low",
+              "label": {
+                "RU": "Низкий",
+                "KZ": "Төмен",
+                "EN": "Low"
+              }
+            },
+            {
+              "code": "moderate",
+              "label": {
+                "RU": "Умеренный",
+                "KZ": "Орташа",
+                "EN": "Moderate"
+              }
+            },
+            {
+              "code": "active",
+              "label": {
+                "RU": "Активный",
+                "KZ": "Белсенді",
+                "EN": "Active"
+              }
+            },
+            {
+              "code": "high",
+              "label": {
+                "RU": "Высокий",
+                "KZ": "Жоғары",
+                "EN": "High"
+              }
+            }
+          ]
+        },
+        {
+          "code": "activities",
+          "label": {
+            "RU": "Наблюдаемые виды деятельности",
+            "KZ": "Бақыланатын қызмет түрлері",
+            "EN": "Observed activities"
+          },
+          "type": "multiple",
+          "required": false,
+          "options": [
+            {
+              "code": "individual",
+              "label": {
+                "RU": "Индивидуальная работа",
+                "KZ": "Жеке жұмыс",
+                "EN": "Individual work"
+              }
+            },
+            {
+              "code": "pair",
+              "label": {
+                "RU": "Работа в парах",
+                "KZ": "Жұптық жұмыс",
+                "EN": "Pair work"
+              }
+            },
+            {
+              "code": "group",
+              "label": {
+                "RU": "Групповая работа",
+                "KZ": "Топтық жұмыс",
+                "EN": "Group work"
+              }
+            },
+            {
+              "code": "discussion",
+              "label": {
+                "RU": "Обсуждение",
+                "KZ": "Талқылау",
+                "EN": "Discussion"
+              }
+            },
+            {
+              "code": "case",
+              "label": {
+                "RU": "Решение кейсов",
+                "KZ": "Кейстерді шешу",
+                "EN": "Case analysis"
+              }
+            },
+            {
+              "code": "practical_lab",
+              "label": {
+                "RU": "Практическая / лабораторная работа",
+                "KZ": "Практикалық / зертханалық жұмыс",
+                "EN": "Practical / laboratory work"
+              }
+            },
+            {
+              "code": "presentation",
+              "label": {
+                "RU": "Презентация",
+                "KZ": "Презентация",
+                "EN": "Presentation"
+              }
+            },
+            {
+              "code": "research",
+              "label": {
+                "RU": "Исследовательская работа",
+                "KZ": "Зерттеу жұмысы",
+                "EN": "Research activity"
+              }
+            },
+            {
+              "code": "reflection",
+              "label": {
+                "RU": "Рефлексия",
+                "KZ": "Рефлексия",
+                "EN": "Reflection"
+              }
+            },
+            {
+              "code": "other",
+              "label": {
+                "RU": "Иное",
+                "KZ": "Басқа",
+                "EN": "Other"
+              }
+            }
+          ],
+          "otherTextField": "activitiesOther"
+        },
+        {
+          "code": "practiceElements",
+          "label": {
+            "RU": "Наблюдаемые элементы",
+            "KZ": "Бақыланатын элементтер",
+            "EN": "Observed elements"
+          },
+          "type": "multiple",
+          "required": false,
+          "options": [
+            {
+              "code": "real_cases",
+              "label": {
+                "RU": "Реальные кейсы",
+                "KZ": "Нақты кейстер",
+                "EN": "Real-world cases"
+              }
+            },
+            {
+              "code": "prof_tools",
+              "label": {
+                "RU": "Профессиональные инструменты",
+                "KZ": "Кәсіби құралдар",
+                "EN": "Professional tools"
+              }
+            },
+            {
+              "code": "practical_tasks",
+              "label": {
+                "RU": "Практические задачи",
+                "KZ": "Практикалық тапсырмалар",
+                "EN": "Practical tasks"
+              }
+            },
+            {
+              "code": "industry_standards",
+              "label": {
+                "RU": "Отраслевые стандарты",
+                "KZ": "Салалық стандарттар",
+                "EN": "Industry standards"
+              }
+            },
+            {
+              "code": "research_question",
+              "label": {
+                "RU": "Исследовательский вопрос",
+                "KZ": "Зерттеу сұрағы",
+                "EN": "Research question"
+              }
+            },
+            {
+              "code": "data_analysis",
+              "label": {
+                "RU": "Анализ данных / источников",
+                "KZ": "Деректерді / дереккөздерді талдау",
+                "EN": "Data / source analysis"
+              }
+            },
+            {
+              "code": "evidence_reasoning",
+              "label": {
+                "RU": "Доказательное рассуждение",
+                "KZ": "Дәлелді пайымдау",
+                "EN": "Evidence-based reasoning"
+              }
+            }
+          ]
+        }
+      ],
+      "practiceHeading": {
+        "RU": "5.2 Связь с профессиональной практикой / исследовательская составляющая",
+        "KZ": "5.2 Кәсіби практикамен байланыс / зерттеу құрамдасы",
+        "EN": "5.2 Connection to Professional Practice / Research Component"
+      }
+    },
+    {
+      "code": "6",
+      "title": {
+        "RU": "Учебная среда и взаимодействие",
+        "KZ": "Оқу ортасы және өзара әрекеттесу",
+        "EN": "Learning Environment and Interaction"
+      },
+      "fields": [
+        {
+          "code": "E1",
+          "label": {
+            "RU": "Уважительное и профессиональное взаимодействие преподавателя со студентами",
+            "KZ": "Оқытушы мен студенттер арасындағы өзара сыйластыққа негізделген кәсіби қарым-қатынас",
+            "EN": "Respectful and professional interaction between the instructor and students"
+          },
+          "type": "score",
+          "required": true,
+          "minimum": 0,
+          "maximum": 3
+        },
+        {
+          "code": "E2",
+          "label": {
+            "RU": "Создание психологически безопасной и поддерживающей учебной среды",
+            "KZ": "Психологиялық тұрғыдан қауіпсіз және қолдаушы оқу ортасын қалыптастыру",
+            "EN": "Creation of a psychologically safe and supportive learning environment"
+          },
+          "type": "score",
+          "required": true,
+          "minimum": 0,
+          "maximum": 3
+        },
+        {
+          "code": "E3",
+          "label": {
+            "RU": "Поощрение активного участия, вопросов, инициативы и конструктивного обсуждения",
+            "KZ": "Белсенді қатысуды, сұрақ қоюды, бастамашылдықты және сындарлы талқылауды ынталандыру",
+            "EN": "Encouragement of active participation, questions, initiative, and constructive discussion"
+          },
+          "type": "score",
+          "required": true,
+          "minimum": 0,
+          "maximum": 3
+        }
+      ]
+    },
+    {
+      "code": "7",
+      "title": {
+        "RU": "Сильные стороны посещенного занятия",
+        "KZ": "Бақыланған сабақтың күшті жақтары",
+        "EN": "Strengths of the Observed Lesson"
+      },
+      "fields": [
+        {
+          "code": "strengths",
+          "label": {
+            "RU": "Сильные стороны посещенного занятия",
+            "KZ": "Бақыланған сабақтың күшті жақтары",
+            "EN": "Strengths of the Observed Lesson"
+          },
+          "type": "text_list",
+          "required": true,
+          "minItems": 1,
+          "maxItems": 3
+        }
+      ]
+    },
+    {
+      "code": "8",
+      "title": {
+        "RU": "Замечания и рекомендации",
+        "KZ": "Ескертулер мен ұсынымдар",
+        "EN": "Comments and Recommendations"
+      },
+      "fields": [
+        {
+          "code": "recommendations",
+          "label": {
+            "RU": "Замечания и рекомендации",
+            "KZ": "Ескертулер мен ұсынымдар",
+            "EN": "Comments and Recommendations"
+          },
+          "type": "text_list",
+          "required": true,
+          "minItems": 1,
+          "maxItems": 3
+        }
+      ]
+    },
+    {
+      "code": "9",
+      "title": {
+        "RU": "Итоговое заключение",
+        "KZ": "Қорытынды тұжырым",
+        "EN": "Final Conclusion"
+      },
+      "fields": [
+        {
+          "code": "conclusion",
+          "label": {
+            "RU": "Итоговое заключение",
+            "KZ": "Қорытынды тұжырым",
+            "EN": "Final Conclusion"
+          },
+          "type": "single",
+          "required": true,
+          "options": [
+            {
+              "code": "C1",
+              "label": {
+                "RU": "Занятие соответствует установленным требованиям качества обучения.",
+                "KZ": "Сабақ оқыту сапасына қойылатын белгіленген талаптарға сәйкес келеді.",
+                "EN": "The lesson meets the established teaching quality requirements."
+              }
+            },
+            {
+              "code": "C2",
+              "label": {
+                "RU": "Имеются отдельные замечания; рекомендуется корректировка без повторного контрольного посещения.",
+                "KZ": "Жекелеген ескертулер бар; қайталама бақылау қатысуынсыз түзету ұсынылады.",
+                "EN": "There are individual comments; adjustments are recommended without a follow-up observation."
+              }
+            },
+            {
+              "code": "C3",
+              "label": {
+                "RU": "Требуется методическая поддержка и повторное контрольное посещение.",
+                "KZ": "Әдістемелік қолдау және қайталама бақылау қатысуы қажет.",
+                "EN": "Methodological support and a follow-up observation are required."
+              }
+            },
+            {
+              "code": "C4",
+              "label": {
+                "RU": "Требуется рассмотрение на уровне школы.",
+                "KZ": "Мектеп деңгейінде қарау қажет.",
+                "EN": "Review at the School level is required."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

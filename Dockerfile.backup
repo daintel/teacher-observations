@@ -1,0 +1,10 @@
+FROM mongo:8.0 AS mongo_tools
+FROM python:3.12-slim
+RUN apt-get update && apt-get install -y --no-install-recommends libgssapi-krb5-2 && rm -rf /var/lib/apt/lists/*
+COPY --from=mongo_tools /usr/bin/mongodump /usr/bin/mongorestore /usr/local/bin/
+WORKDIR /app
+COPY requirements-backup.txt .
+RUN pip install --no-cache-dir -r requirements-backup.txt
+COPY backup.py verify_restore.py object_storage.py ./
+ENV BACKUP_DIRECTORY=/backups PYTHONUNBUFFERED=1
+CMD ["python", "backup.py"]

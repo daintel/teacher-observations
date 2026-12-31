@@ -1,0 +1,92 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+      MONGO_DATABASE: teacher_observations
+      OIDC_ISSUER: ${OIDC_ISSUER}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET}
+      OIDC_EMAIL_DOMAIN: ${OIDC_EMAIL_DOMAIN}
+      APP_BASE_URL: https://${PUBLIC_DOMAIN}
+      SESSION_SECRET: ${SESSION_SECRET}
+      PROFILE_ENCRYPTION_KEY: ${PROFILE_ENCRYPTION_KEY}
+      MINIO_ENDPOINT: minio:9000
+      MINIO_BUCKET: teacher-observations
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+      MINIO_SECURE: "false"
+      NCA_SDK_ROOT: /sdk
+      NCA_TRUST_ROOT: /nca-trust
+    volumes:
+      - ${NCA_SDK_HOST_PATH}:/sdk:ro
+      - ${NCA_TRUST_HOST_PATH:-./nca-trust}:/nca-trust:ro
+    depends_on:
+      mongo:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+  backup:
+    profiles: ["maintenance"]
+    build:
+      context: .
+      dockerfile: Dockerfile.backup
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+      MONGO_DATABASE: teacher_observations
+      MINIO_ENDPOINT: minio:9000
+      MINIO_BUCKET: teacher-observations
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+      MINIO_SECURE: "false"
+    volumes:
+      - ../../backups/docker:/backups
+    depends_on:
+      mongo:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+  mongo:
+    image: mongo:8.0
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  minio:
+    build:
+      context: .
+      dockerfile: Dockerfile.minio
+    command: ["server", "/data", "--address", ":9000"]
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      PUBLIC_DOMAIN: ${PUBLIC_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on:
+      - app
+volumes:
+  mongo_data:
+  minio_data:
+  caddy_data:

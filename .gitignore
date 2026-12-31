@@ -1,0 +1,38 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.p12
+*.pfx
+*.key
+*.pem
+*.jks
+*.keystore
+minio-config.json
+
+# Runtime data and user documents
+backups/
+work/
+minio-data/
+mongo-data/
+*.log
+*.cms
+*.pdf
+*.docx
+*.zip
+*.bson
+*.archive
+*.gz
+
+# Installed dependencies and generated files
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+frontend/dist/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
