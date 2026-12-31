@@ -5,6 +5,8 @@ import { ArrowRight, BookOpenCheck, CheckCircle2, ChevronDown, ClipboardList, Fi
 import { api } from './api';
 import { ObservationEditor } from './Editor';
 import { Admin } from './Admin';
+import { TeacherPicker } from './TeacherPicker';
+import { defaultPeriodId } from './teacherSelection.js';
 import { Notifications } from './Notifications';
 import { languageLabels, statusLabels, periodLabel } from './types';
 import type { Department, Language, Observation, Period, Status, Teacher, Template } from './types';
@@ -81,12 +83,10 @@ function NewObservation({ teacher, teachers, departments, periods, templates, on
 }) {
   const colleagues = teachers.filter(item => item._id !== teacher._id);
   const [selected, setSelected] = useState(colleagues[0]?._id ?? '');
-  const [periodId, setPeriodId] = useState(periods[0]?._id ?? '');
+  const [periodId, setPeriodId] = useState(() => defaultPeriodId(periods));
   const [language, setLanguage] = useState<Language>('RU');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const selectedTeacher = colleagues.find(item => item._id === selected);
-  const selectedDepartment = departments.find(item => item._id === selectedTeacher?.departmentId);
   const template = templates.find(item => item.status === 'published' || !item.status);
 
   const create = async () => {
@@ -110,8 +110,8 @@ function NewObservation({ teacher, teachers, departments, periods, templates, on
     <form className="panel new-panel" onSubmit={event => { event.preventDefault(); void create(); }}>
       <h2>{tr("Основные параметры")}</h2>
       <label className="form-field"><span>{tr("Преподаватель-наблюдатель")}</span><input className="input" disabled value={teacher.fullName} /></label>
-      <label className="form-field"><span>{tr("Посещённый преподаватель")} <span className="required">*</span></span><select className="input" value={selected} onChange={event => setSelected(event.target.value)} required><option value="" disabled>{tr("Выберите преподавателя")}</option>{colleagues.map(item => <option value={item._id} key={item._id}>{item.fullName}</option>)}</select></label>
-      {selectedTeacher && <div className="teacher-preview"><div className="avatar">{selectedTeacher.fullName.split(' ').slice(0, 2).map(word => word[0]).join('')}</div><div><strong>{selectedTeacher.fullName}</strong><span>{selectedDepartment?.name[getLanguage()] ?? selectedTeacher.position}</span></div></div>}
+      <TeacherPicker observerId={teacher._id} teachers={teachers} departments={departments}
+        selected={selected} periodId={periodId} disabled={busy} onSelect={setSelected} />
       <label className="form-field"><span>{tr("Учебный период")} <span className="required">*</span></span><select className="input" value={periodId} onChange={event => setPeriodId(event.target.value)} required><option value="" disabled>{tr("Выберите учебный период")}</option>{periods.map(period => <option key={period._id} value={period._id}>{period.academicYear} · {periodLabel(period)}</option>)}</select></label>
       <fieldset className="form-field"><legend>{tr("Язык листа")} <span className="required">*</span></legend><div className="choice-grid three-choices">{(Object.keys(languageLabels) as Language[]).map(code => <label className={`choice ${language === code ? 'chosen' : ''}`} key={code}><input type="radio" name="language" checked={language === code} onChange={() => setLanguage(code)} /><span>{languageLabels[code]}</span></label>)}</div></fieldset>
       {!colleagues.length && <div className="notice">{tr("Для нового листа нужен ещё один преподаватель с заполненным профилем.")}</div>}

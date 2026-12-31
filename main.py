@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Literal
 
 from bson import Binary, ObjectId
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Request, Query
 from fastapi.encoders import jsonable_encoder
 from fastapi.responses import Response
 from fastapi.staticfiles import StaticFiles
@@ -37,6 +37,7 @@ from report_api import router as report_router, report_indexes, report_worker
 from document_exports import router as document_exports_router
 from audit import audit_event, flush_audit, record_audit, audit_indexes, audit_worker
 from audit_api import router as audit_router
+from teacher_directory import directory
 
 
 MONGO_URI = os.getenv("MONGO_URI", "mongodb://127.0.0.1:27017")
@@ -139,16 +140,12 @@ def health_storage():
 
 @app.get("/api/teachers", tags=["Demo data"])
 @app.get("/api/demo/teachers", tags=["Demo data"])
-def list_teachers(request: Request):
+def list_teachers(request: Request, search: str = Query("", max_length=120),
+                  schoolId: ObjectIdString | None = None, departmentId: ObjectIdString | None = None,
+                  academicPeriodId: ObjectIdString | None = None):
     workspace_user(request)
-    match = {"isDemo": LOCAL, "isActive": True, "roles": "teacher"}
-    if not LOCAL:
-        match["profileComplete"] = True
-    teachers = request.app.state.database.users.find(
-        match,
-        {"fullName": 1, "position": 1, "departmentId": 1},
-    ).sort("fullName", 1)
-    return encode(list(teachers))
+    return encode(directory(request.app.state.database, LOCAL, search=search, school_id=schoolId,
+                            department_id=departmentId, period_id=academicPeriodId))
 
 
 @app.get("/api/departments", tags=["Demo data"])

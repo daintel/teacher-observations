@@ -8,12 +8,14 @@ export interface Teacher {
   fullName: string;
   position: string;
   departmentId: string;
+  receivedVisits?: number;
 }
 
 export interface Department {
   _id: string;
   name: Translation;
   parentId: string | null;
+  type?: 'school' | 'department';
 }
 
 export interface Period {
