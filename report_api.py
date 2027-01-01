@@ -12,7 +12,7 @@ from pydantic import BaseModel, ConfigDict
 from pymongo import ReturnDocument
 
 from audit import audit_event, flush_audit, record_audit
-from auth_api import LOCAL, require_admin
+from auth_api import LOCAL, require_admin, workspace_user
 from observation_models import Language, ObjectIdString
 from report_documents import pdf_report, report_data, xlsx_report
 from object_storage import read_file, store_object
@@ -34,6 +34,32 @@ def now_utc():
 def report_indexes(database):
     database.reports.create_index([("isDemo", 1), ("createdAt", -1)])
     database.reports.create_index([("isDemo", 1), ("status", 1), ("leaseUntil", 1)])
+    database.reports.create_index([("isDemo", 1), ("parameters.departmentId", 1), ("createdAt", -1)])
+
+
+def report_access(request):
+    """Use current roles and hierarchy for every list, detail and file request."""
+    user = workspace_user(request)
+    query = {"isDemo": LOCAL}
+    roles = user.get("roles", [])
+    if "admin" in roles:
+        return user, query
+    if not any(role in roles for role in ("head_of_school", "head_of_department")):
+        raise HTTPException(403, "Administration access denied")
+    database = request.app.state.database
+    unit = database.departments.find_one({"_id": user.get("departmentId"), "isDemo": LOCAL}, {"type": 1})
+    if not unit:
+        raise HTTPException(403, "Administration access denied")
+    if "head_of_school" in roles and unit.get("type") == "school":
+        allowed = [unit["_id"], *[child["_id"] for child in database.departments.find(
+            {"parentId": unit["_id"], "type": "department", "isDemo": LOCAL}, {"_id": 1})]]
+    elif "head_of_department" in roles and unit.get("type") == "department":
+        allowed = [unit["_id"]]
+    else:
+        raise HTTPException(403, "Administration access denied")
+    # None/missing scope denotes a university-wide report; leaders cannot read it.
+    query["parameters.departmentId"] = {"$in": allowed}
+    return user, query
 
 
 class ReportInput(BaseModel):
@@ -80,17 +106,16 @@ def create_report(request: Request, payload: ReportInput):
 
 @router.get("")
 def list_reports(request: Request, limit: int = Query(50, ge=1, le=100), offset: int = Query(0, ge=0)):
-    require_admin(request)
+    _, query = report_access(request)
     database = request.app.state.database
-    query = {"isDemo": LOCAL}
     reports = list(database.reports.find(query, PRIVATE).sort("createdAt", -1).skip(offset).limit(limit))
     return {"items": [serialize(report) for report in reports], "total": database.reports.count_documents(query)}
 
 
 @router.get("/{report_id}")
 def get_report(request: Request, report_id: ObjectIdString):
-    require_admin(request)
-    report = request.app.state.database.reports.find_one({"_id": ObjectId(report_id), "isDemo": LOCAL}, PRIVATE)
+    _, query = report_access(request)
+    report = request.app.state.database.reports.find_one({**query, "_id": ObjectId(report_id)}, PRIVATE)
     if not report:
         raise HTTPException(404, "Отчёт не найден.")
     return serialize(report)
@@ -98,8 +123,8 @@ def get_report(request: Request, report_id: ObjectIdString):
 
 @router.get("/{report_id}/files/{kind}")
 def download_report(request: Request, report_id: ObjectIdString, kind: Literal["pdf", "xlsx"]):
-    user = require_admin(request)
-    report = request.app.state.database.reports.find_one({"_id": ObjectId(report_id), "isDemo": LOCAL, "status": "ready"},
+    user, query = report_access(request)
+    report = request.app.state.database.reports.find_one({**query, "_id": ObjectId(report_id), "status": "ready"},
         {kind: 1, "files": 1, "fileHashes": 1, "parameters": 1})
     if not report:
         raise HTTPException(404, "Готовый отчёт не найден.")
